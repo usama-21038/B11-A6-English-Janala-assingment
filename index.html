@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B11-A6-English_janala</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   
+    <style>
+        .faq-container {
+            max-width: 800px;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        .faq-item {
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            padding: 15px 20px;
+            cursor: pointer;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .icon {
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding-top: 0;
+            color: #555;
+            transition: max-height 0.4s ease;
+            line-height: 1.6;
+        }
+
+        /* When Active */
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 10px;
+        }
+
+        .faq-item.active .icon {
+            transform: rotate(45deg);
+        }
+        #mainPage{display: none;}
+    </style>
+</head>
+
+<body>
+     <!-- banner section and login -->
+    <section id="loginPage" class="flex items-center justify-between px-20 mx-auto ">
+        <div class="">
+            <h1 class="pb-7 font-bold text-5xl "><span class="text-[#00BCFF]">English </span>is Easy!!</h1>
+            <p class="pb-7 text-gray-700">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা <br> আপনার
+                দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে <br>যাবে অন্য একটি Level এ </p>
+            <input id="user" class="border-gray-300 rounded-sm mb-3 px-4 py-1" placeholder="Enter Your name" type="text" name=""
+                >
+            <br>
+            <input id="pass" class="border-gray-300 rounded-sm mb-3 px-4 py-1" placeholder="Password" type="password" name=""
+                >
+            <br>
+            <button onclick="login()" class="btn btn-primary">Get Started</button>
+        </div>
+        <div><img src="assets/hero-student.png" alt=""></div>
+    </section>
+
+<div id="mainPage">
+        <!-- navbar -->
+    <nav class="flex justify-between py-5 px-20 mx-auto bg-gray-100 border-gray-300">
+        <!-- div for nav logo part -->
+        <div class="flex items-center">
+            <h1 class="font-bold text-3  xl">English</h2>
+                <img class="w-16" src="assets/logo.png" alt="">
+                <h1 class="font-bold text-3xl">জানালা</h2>
+        </div>
+        <!-- div for nav button -->
+        <div class="flex gap-5">
+            <div class=""><button id="btn-top-to-target" class="btn btn-outline btn-primary"><img
+                        src="assets/fa-circle-question.png" alt="">FAQ</button></div>
+            <div class=""><button id="btn-top-to-target1" class="btn btn-outline btn-primary"><img
+                        src="assets/fa-book-open.png" alt="">Learn</button></div>
+            <div class=""><button onclick="logout()" class="btn btn-outline btn-primary"><img src="assets/fa-arrow-right-from-bracket.png"
+                        alt="">Logout</button></div>
+        </div>
+    </nav>
+
+   
+
+    <!-- Let's learn vocabularies part -->
+    <section class="items-center justify-center" id="target-section1">
+        <h1 class="pb-7 font-bold text-4xl text-center items-center mt-10"><span class="text-[#00BCFF]">Let's
+            </span>Learn vocabularies</h1>
+        <div id="btn-container" class="flex justify-center gap-5 px-30 pb-10 items-center text-center">
+
+        </div>
+        <!-- <button class="btn btn-outline btn-primary font-bold gap-1 items-center text-center"><img src="assets/fa-book-open.png" alt=""> Lessions-1</button> -->
+
+        <!-- card -->
+        <div id="card-container" class="grid grid-cols-3 justify-between mx-20 bg-gray-100 rounded-md items-center py-5">
+            <!-- <div class="card_container">
+            <div class="card w-96 bg-base-100 card-xl">
+  <div class="card-body">
+    <h2 class="text-center text-4xl font-bold">Eager</h2>
+    <p class="text-[#18181B] text-center items-center">Meaning /Pronounciation</p>
+    <h2 class="text-2xl text-center items-center text-[#18181B]">"আগ্রহী / ইগার"</h2>
+      <div class="flex justify-between ">
+        <button class="hover:border border-blue-500 rounded-md"><img class="h-10 w=10 rounded-md" src="assets/information icon.png" alt=""></button>
+        <button  class="hover:border border-blue-500 rounded-md"><img class="h-10 w=10 rounded-md" src="assets/audio icon.png" alt=""></button>
+    </div>
+  </div>
+</div>
+        </div> -->
+       <!-- default page -->
+          <div id="myDiv" class="bg-gray-100 mx-20 rounded-md col-span-full">
+<p>আপনি এখনো কোন Lesson Select করেন নি</p>
+<h1>একটি  Lesson Select করুন।</h1>
+        </div>
+    </div>
+  
+    <div id="defaultLessonMsg" class="justify-center place-items-center bg-gray-100 mx-20 py-10 text-center">
+        <p class="text-gray-500">আপনি এখনো কোন Lesson Select করেন নি।</p>
+        <h2 class="text-3xl pt-5">একটি Lesson Select করুন।</h2>
+    </div>
+    
+        <div id="noVocabMsg" class="hidden flex flex-col justify-center items-center bg-gray-100 mx-20 py-10 text-center rounded-md">
+            <img class="mx-auto mb-4" src="assets/alert-error.png" alt="">
+            <p class="text-gray-500">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+            <h2 class="text-3xl pt-5 font-bold">নেক্সট Lesson এ যান</h2>
+        </div>
+    </section>
+
+
+    <!-- Frequently asked questions -->
+    <section id="target-section">
+        <h1 class="pb-7 font-bold text-4xl text-center items-center mt-10"><span class="text-[#00BCFF]">Frequently
+            </span>Asked Questions</h1>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>1. 1. What are the different between var,let and const?</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    var = function-scoped, can be updated and redeclared. <br>
+                    let = block-scoped, can be updated but not redeclared. <br>
+                    const = block-scoped, cannot be updated or redeclared.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>2. What is the difference between map(),forEach(),and filter()</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    forEach() → executes a function on each array element, does not return a new array. <br>
+                    map() → executes a function on each element and returns a new array with the results. <br>
+                    filter() → tests each element with a condition and returns a new array of elements that pass the
+                    test.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>3. What are arrow functions, adn how are they different from regular functions?</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Arrow functions → concise syntax for writing functions using ()=>, automatically bind this from the
+                    surrounding context. <br>
+                    Difference from regular functions → regular functions have their own this, can be used as
+                    constructors, and have arguments object; arrow functions do not.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>4. How do Javascript promiss work?</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    A JavaScript Promise represents a value that may be available now, later, or never, and works by
+                    running asynchronous code that resolves (success) or rejects (error), allowing you to handle results
+                    with .then() for success and .catch() for errors.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>5. How does closure work in Javascript</span>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    A closure in JavaScript occurs when a function remembers and can access variables from its outer
+                    (enclosing) scope even after that outer function has finished executing.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+    <!-- footer section -->
+    <footer class="border-t-2 border-orange-100 py-20 mt-10">
+        <div class="mx-20 flex justify-between ">
+            <!-- left part -->
+            <div>
+                <!-- english janala logo -->
+                <div class="flex items-center">
+                    <h1 class="font-bold text-3  xl">English</h2>
+                        <img class="w-16" src="assets/logo.png" alt="">
+                        <h1 class="font-bold text-3xl">জানালা</h2>
+                </div>
+                <h1 class="font-bold text-3xl">ইংরেজি শিখুন সহজে</h1>
+                <p class="text-2xl text-[#18181B]">Providing ED-Tech Applications since 2025</p>
+            </div>
+            <!-- right part -->
+            <div>
+                <p class="text-2xl text-gray-700  font-bold">FOLLOW US</p>
+                <!-- logo -->
+                <div class="flex gap-5 mt-2">
+                    <a href=""><img  class="w-16 h-16" src="https://img.icons8.com/?size=100&id=118467&format=png&color=000000"
+                        alt=""></a>
+                        <a href=""><img class="w-16 h-16"
+                        src="https://img.icons8.com/?size=100&id=37326&format=png&color=000000" alt=""></a>
+                        <a href=""><img
+                        class="w-16 h-16" src="https://img.icons8.com/?size=100&id=KDWXXYcBSEcJ&format=png&color=000000"
+                        alt=""></a>
+                        <a href=""><img class="w-16 h-16"
+                        src="https://img.icons8.com/?size=100&id=3tC9EQumUAuq&format=png&color=000000" alt=""></a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="script/script.js"></script>
+</body>
+
+</html>
